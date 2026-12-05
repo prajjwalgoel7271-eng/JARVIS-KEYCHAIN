@@ -57,6 +57,49 @@ Everything runs off a single capacitive touch sensor on pin `A6` (`analogRead(A6
 
 ---
 
+## Circuit Diagram & Soldering Guide
+
+![Circuit Diagram](images/circuit_diagram.svg)
+
+Don't worry, you don't need 80 resistors. Because we multiplex one row at a time, you only need **8 resistors** (one per row cathode) and **18 signal wires** (`10` columns + `8` rows) + `3` wires for the touch sensor.
+
+```text
+                       ARDUINO NANO (ATmega328P)
+                     +---------------------------+
+  [TTP223 VCC] <-----| 5V                    D12 |-----> Col 0 Anode Bus (+)
+  [TTP223 GND] <-----| GND                   D11 |-----> Col 1 Anode Bus (+)
+  [TTP223 I/O] ----->| A6 (Touch)            D10 |-----> Col 2 Anode Bus (+)
+  (Leave open)  NC --| A7 (Noise)             D9 |-----> Col 3 Anode Bus (+)
+                     |                        D8 |-----> Col 4 Anode Bus (+)
+  Row 0 (-) <--[330R]| D2                     D6 |-----> Col 5 Anode Bus (+)
+  Row 1 (-) <--[330R]| A4                     D7 |-----> Col 6 Anode Bus (+)
+  Row 2 (-) <--[330R]| A5                     D5 |-----> Col 7 Anode Bus (+)
+  Row 3 (-) <--[330R]| A3                     D4 |-----> Col 8 Anode Bus (+)  [8x10]
+  Row 4 (-) <--[330R]| A2                     D3 |-----> Col 9 Anode Bus (+)  [8x10]
+  Row 5 (-) <--[330R]| A1                        |
+  Row 6 (-) <--[330R]| A0                        |
+  Row 7 (-) <--[330R]| D13                       |
+                     +---------------------------+
+
+  HOW EACH LED AT (Row r, Col c) IS SOLDERED:
+
+        Col c (+)  (D12, D11, ... D3)
+            |
+            +----> [ LONG LEG  (+) ]  3mm LED  [ SHORT LEG (-) ] ----> [ 330 Ohm ] ----> Row r (D2, A4, ... D13)
+                     (Anode)                      (Cathode / Flat Edge)
+```
+
+### Perfboard Soldering Cheat Sheet (Save Your Sanity)
+1. **Place all 80 LEDs first, facing the exact same direction.** Long leg = Anode (`+`), short leg / flat side of rim = Cathode (`-`). Double-check before soldering — desoldering 1 LED buried inside an 8x10 forest is pure pain.
+2. **Bridge all Cathodes horizontally** along each of the 8 rows (Row 0..7) so you get 8 horizontal ground rails.
+3. **Bridge all Anodes vertically** along each of the 10 columns (Col 0..9) **above** the row rails — bend them carefully or route insulated jumper wire so columns NEVER short against rows.
+4. **Solder one `330 Ohm` resistor** to the end of each of the 8 row rails, then wire the other side of those resistors to `D2, A4, A5, A3, A2, A1, A0, D13`.
+5. **Wire the 10 column rails directly** (no resistors) to `D12, D11, D10, D9, D8, D6, D7, D5, D4, D3`.
+6. **Wire the TTP223 Touch Sensor:** `VCC -> 5V`, `GND -> GND`, `I/O -> A6`. Leave `A7` completely unconnected (its electrical noise seeds `random()`).
+7. **Test before bragging:** Flash `LEDMatrixTester/LEDMatrixTester.ino` and open Serial Monitor at `115200` baud. It lights every LED 1-by-1 so you can immediately spot backwards LEDs, swapped pins, or sneaky solder bridges.
+
+---
+
 ## Hardware Wiring & Pinout
 
 Built for **Arduino Nano (`ATmega328P`, 5V, 16 MHz)** with a common-row-cathode LED matrix.
@@ -134,6 +177,7 @@ Built for **Arduino Nano (`ATmega328P`, 5V, 16 MHz)** with a common-row-cathode 
 ├── LEDMatrixTester/
 │   └── LEDMatrixTester.ino     # Sequential LED & touch diagnostic test bench
 ├── images/
+│   ├── circuit_diagram.svg     # Wiring & soldering schematic
 │   └── matrix1.jpg             # Keychain hardware photo (add your image here)
 ├── .gitignore
 ├── LICENSE
