@@ -11,7 +11,7 @@ Powered by a humble **Arduino Nano (`ATmega328P`)** and a single capacitive touc
 ## Components Needed
 
 - **Arduino Nano (`ATmega328P`, 5V)** — `1` (the tiny brain doing way too much math for a keychain)
-- **Perfboard** — `1`, preferably `5 x 7 cm` (or smaller if you have the guts — and patience — to solder that tight)
+- **Perfboard** — `1`, preferably `6 x 8 cm` (or smaller if you have the guts — and patience — to solder that tight)
 - **3mm LEDs (Orange recommended for that Stark HUD glow)** — `80` for `8x10` (or `64` if you prefer `8x8` and slightly less eye strain)
 - **330 Ohm Resistors** — `8` (one per row cathode, because burning out an entire row on power-up is not an "animation")
 - **TTP223 Capacitive Touch Sensor** — `1` (one button to rule them all)
