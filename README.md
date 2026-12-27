@@ -4,7 +4,7 @@ Because regular keychains don't boot up like an Arc Reactor, judge your life dec
 
 Powered by a humble **Arduino Nano (`ATmega328P`)** and a single capacitive touch sensor, this pocket-sized **8x10 (or 8x8) multiplexed LED matrix keychain** packs 28 everyday animations, a hidden **Conway's Game of Life** simulation, a sarcastic **JARVIS Fortune Teller** with Easter eggs, and a **13-stage bespoke Light Show** — all running non-blocking at ~625 Hz with 7-level PWM brightness and zero ghosting.
 
-![JARVIS 8x10 LED Matrix Keychain](images/matrix1.jpg)
+![JARVIS 8x10 LED Matrix Keychain](images/matrix1.jpeg)
 
 ---
 
